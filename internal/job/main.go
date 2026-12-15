@@ -13,8 +13,8 @@ import (
 )
 
 type Job struct {
-	Name        string                    `yaml:"name" validation:"req lenmin:2 lenmax:80"`
-	Description string                    `yaml:"description" validation:"lenmax:240"`
+	Name        string                    `yaml:"name" validate:"required,min=2,max=80"`
+	Description string                    `yaml:"description" validate:"max=240"`
 	Inputs      map[string]*input.Input   `yaml:"inputs"`
 	Outputs     map[string]*output.Output `yaml:"outputs"`
 	Steps       interface{}               `yaml:"steps"`

@@ -1,8 +1,7 @@
 package job
 
-import structvalidator "github.com/mikolajgasior/struct-validator"
+import "charlotte/internal/validation"
 
-func (j *Job) Validate() (bool, map[string]int) {
-	isValid, failedFields := structvalidator.Validate(j, &structvalidator.ValidationOptions{})
-	return isValid, failedFields
+func (j *Job) Validate() error {
+	return validation.Struct(j)
 }

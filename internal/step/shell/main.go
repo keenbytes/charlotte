@@ -1,14 +1,14 @@
 package shellstep
 
 import (
-	structvalidator "github.com/mikolajgasior/struct-validator"
+	"charlotte/internal/validation"
 )
 
 type ShellStep struct {
-	Name            string            `yaml:"name" validation:"req lenmin:2 lenmax:80"`
-	Description     string            `yaml:"description" validation:"lenmax:240"`
+	Name            string            `yaml:"name" validate:"required,min=2,max=80"`
+	Description     string            `yaml:"description" validate:"max=240"`
 	ContinueOnError bool              `yaml:"continue_on_error,omitempty"`
-	Script          string            `yaml:"script" validation:"req lenmin:1"`
+	Script          string            `yaml:"script" validate:"required"`
 	Outputs         map[string]string `yaml:"outputs"`
 	RunScript       string
 	ID              string            `yaml:"id"`
@@ -82,7 +82,6 @@ func (s *ShellStep) SetRunOutputsDir(d string) {
 	s.RunOutputsDir = d
 }
 
-func (s *ShellStep) Validate() (bool, map[string]int) {
-	isValid, failedFields := structvalidator.Validate(s, &structvalidator.ValidationOptions{})
-	return isValid, failedFields
+func (s *ShellStep) Validate() error {
+	return validation.Struct(s)
 }

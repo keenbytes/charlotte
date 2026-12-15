@@ -1,20 +1,19 @@
 package input
 
 import (
-	structvalidator "github.com/mikolajgasior/struct-validator"
+	"charlotte/internal/validation"
 	_ "gopkg.in/yaml.v2"
 )
 
 type Input struct {
-	Name        string `yaml:"name" validation_regexp:"^[0-9a-zA-Z_]{2,50}$"`
-	Description string `yaml:"description" validation:"lenmax:240"`
+	Name        string `yaml:"name" validate:"identifier"`
+	Description string `yaml:"description" validate:"max=240"`
 	Required    bool   `yaml:"required"`
 	Default     string `yaml:"default"`
 	RegExp      string `yaml:"regexp"`
 	RunValue    string `yaml:"value"`
 }
 
-func (i *Input) Validate() (bool, map[string]int) {
-	isValid, failedFields := structvalidator.Validate(i, &structvalidator.ValidationOptions{})
-	return isValid, failedFields
+func (i *Input) Validate() error {
+	return validation.Struct(i)
 }

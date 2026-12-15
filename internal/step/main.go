@@ -4,7 +4,7 @@ type IStep interface {
 	GetName() string
 	GetDescription() string
 	GetContinueOnError() bool
-	Validate() (bool, map[string]int)
+	Validate() error
 	GetScript() string
 	GetRunScript() string
 	SetRunScript(string)

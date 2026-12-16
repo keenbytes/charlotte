@@ -1,30 +1,33 @@
----
-name: Test
+name: test
 
+# Runs the checks and the tests, see scripts/test.sh, and the tests with the race detector, see
+# scripts/concurcheck.sh.
 on:
-  pull_request:
-    branches:
-      - main
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    name: Test
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - run: ./scripts/test.sh
 
-      - name: Run tests
-        shell: bash
-        run: |
-          make test
-
-      - name: Build binary
-        shell: bash
-        run: |
-          cd cmd/job
-          go build .
-          ./job
+  concurcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - run: ./scripts/concurcheck.sh
